@@ -1,12 +1,24 @@
 <?php
 
+use App\Models\JobListing;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
-Route::get('/home', function (){
-    return print("Welcome to the home page");
+// All Listings
+Route::get('/Listings', function () {
+    return view('Listings', [
+        'heading' => 'Job Listings',
+        'listings' => JobListing::all(),
+    ]);
 });
+
+Route::get('/Listings/{id}', function ($id) {
+    return view('Listing', [
+        'listing' => JobListing::find($id),
+    ]);
+});
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 });
